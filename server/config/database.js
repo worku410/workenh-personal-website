@@ -1,8 +1,46 @@
 
 const mysql = require("mysql2/promise");
+const fs = require("fs");
 require("dotenv").config();
 
 const isProduction = process.env.NODE_ENV === "production";
+const sslEnabled = process.env.DB_SSL === "true";
+
+let ssl;
+
+if (sslEnabled) {
+    let ca;
+
+    // Option 1: Read a Base64-encoded certificate (recommended for Render)
+    if (process.env.DB_SSL_CA_BASE64) {
+        ca = Buffer.from(
+            process.env.DB_SSL_CA_BASE64,
+            "base64"
+        ).toString("utf8");
+    }
+
+    // Option 2: Read certificate contents or a local certificate path
+    else if (process.env.DB_SSL_CA) {
+        const value = process.env.DB_SSL_CA.replace(/\\n/g, "\n");
+
+        if (value.includes("-----BEGIN CERTIFICATE-----")) {
+            ca = value;
+        } else if (fs.existsSync(value)) {
+            ca = fs.readFileSync(value, "utf8");
+        }
+    }
+
+    if (!ca) {
+        throw new Error(
+            "Database SSL is enabled, but the Aiven CA certificate is missing."
+        );
+    }
+
+    ssl = {
+        ca,
+        rejectUnauthorized: true
+    };
+}
 
 const pool = mysql.createPool({
     host: process.env.DB_HOST,
@@ -14,25 +52,13 @@ const pool = mysql.createPool({
     waitForConnections: true,
     connectionLimit: 10,
     queueLimit: 0,
-
     enableKeepAlive: true,
     keepAliveInitialDelay: 0,
-
     charset: "utf8mb4",
 
-    ...(isProduction && process.env.DB_SSL === "true"
-        ? {
-            ssl: {
-                ca: process.env.DB_SSL_CA
-                    ? require("fs").readFileSync(process.env.DB_SSL_CA, "utf8")
-                    : undefined,
-                rejectUnauthorized: true
-            }
-        }
-        : {})
+    ...(sslEnabled ? { ssl } : {})
 });
 
-// Test database connection
 async function connectDatabase() {
     try {
         const connection = await pool.getConnection();
@@ -40,14 +66,12 @@ async function connectDatabase() {
         console.log("------------------------------------");
         console.log("MYSQL DATABASE CONNECTED");
         console.log(`Database: ${process.env.DB_NAME}`);
-        console.log(`Host: ${process.env.DB_HOST}`);
-        console.log("SSL:", isProduction && process.env.DB_SSL === "true");
         console.log("Connection successful!");
         console.log("------------------------------------");
 
         connection.release();
-
         return true;
+
     } catch (error) {
         console.error("------------------------------------");
         console.error("MYSQL DATABASE CONNECTION FAILED");
