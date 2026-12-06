@@ -1,4 +1,3 @@
-
 :root {
   --navy: #0b1220;
   --navy-light: #111d30;
@@ -122,8 +121,15 @@ img {
 }
 
 @keyframes pulse {
-  from { opacity: .4; transform: scale(.95); }
-  to { opacity: 1; transform: scale(1.05); }
+  from {
+    opacity: .4;
+    transform: scale(.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.05);
+  }
 }
 
 /* HEADER */
@@ -708,7 +714,6 @@ img {
   opacity: 1;
   transform: translateY(0);
 }
-/*adddddddded*/
 
 /* CINEMATIC FULL-WIDTH HERO */
 
@@ -734,7 +739,7 @@ img {
       rgba(7, 17, 36, .75),
       transparent 45%
     ),
-   url("../assets/profile/hero-background.jpg");
+    url("../assets/profile/hero-background.jpg");
 
   background-size: cover;
   background-position: center;
@@ -778,6 +783,8 @@ img {
   z-index: 2;
 }
 
+/* MOBILE HERO */
+
 @media (max-width: 650px) {
   .hero-section {
     min-height: 750px;
@@ -798,26 +805,9 @@ img {
   }
 }
 
-/* Mobile navigation behavior */
+/* Mobile navigation is controlled by responsive.css. */
 
-@media (max-width: 900px) {
-  .nav-menu {
-    display: none;
-  }
-
-  .nav-menu.open {
-    display: flex;
-  }
-
-  body.menu-open {
-    overflow: hidden;
-  }
-
-  .menu-toggle {
-    cursor: pointer;
-  }
-}
-/*animation....*/
+/* REVEAL ANIMATION */
 
 .reveal {
   opacity: 0;

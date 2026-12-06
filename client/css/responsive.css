@@ -1,4 +1,13 @@
 
+/* =========================================
+   RESPONSIVE DESIGN
+   WORKENH PERSONAL DIGITAL IDENTITY
+========================================= */
+
+/* =========================================
+   TABLET / SMALL DESKTOP
+========================================= */
+
 @media (max-width: 1100px) {
   .nav-menu {
     gap: 14px;
@@ -26,45 +35,113 @@
   }
 }
 
+/* =========================================
+   MOBILE NAVIGATION DRAWER
+========================================= */
+
 @media (max-width: 900px) {
   .container {
     width: min(100% - 40px, var(--container));
   }
 
+  /* Hamburger button */
   .menu-toggle {
     display: block;
+    position: relative;
+    z-index: 1003;
+    flex-shrink: 0;
+  }
+
+  /* Right-side navigation drawer */
+  .nav-menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+
+    width: min(340px, 85vw);
+    height: 100vh;
+    height: 100dvh;
+
+    padding: 110px 35px 40px;
+
+    background: linear-gradient(
+      145deg,
+      #111d30,
+      #0b1220 75%
+    );
+
+    border-left: 1px solid rgba(215, 183, 121, 0.25);
+    box-shadow: -20px 0 60px rgba(0, 0, 0, 0.4);
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: flex-start;
+    justify-content: flex-start;
+
+    gap: 0;
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    visibility: hidden;
+    opacity: 0;
+    transform: translateX(100%);
+    pointer-events: none;
+
+    transition:
+      transform 0.35s ease,
+      opacity 0.35s ease,
+      visibility 0.35s ease;
+
     z-index: 1002;
   }
 
-  .nav-menu {
-    position: fixed;
-    inset: 0;
-    background: rgba(11,18,32,.99);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 26px;
-    visibility: hidden;
-    opacity: 0;
-    transition: .3s;
-    z-index: 1001;
-  }
-
+  /* Open drawer */
   .nav-menu.open {
     visibility: visible;
     opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
   }
 
-  .nav-link {
-    font-size: 18px;
+  /* Drawer links */
+  .nav-menu .nav-link {
+    display: block;
+    width: 100%;
+
+    padding: 15px 0;
+
+    font-size: 15px;
+    text-align: left;
+
+    border-bottom: 1px solid rgba(215, 183, 121, 0.12);
   }
 
-  .nav-cta {
-    margin-top: 10px;
+  /* Drawer CTA */
+  .nav-menu .nav-cta {
+    width: 100%;
+    margin-top: 25px;
+    padding: 13px 18px;
+
     font-size: 14px;
+    text-align: center;
   }
 
+  /* Hamburger becomes close icon */
+  .menu-toggle.active {
+    position: relative;
+    z-index: 1003;
+  }
+
+  /* Prevent background scrolling */
+  body.menu-open {
+    overflow: hidden;
+    touch-action: none;
+  }
+
+  /* Hero layout */
   .hero-grid {
     grid-template-columns: 1fr 1fr;
     gap: 25px;
@@ -96,6 +173,10 @@
   }
 }
 
+/* =========================================
+   MOBILE PHONES
+========================================= */
+
 @media (max-width: 650px) {
   .container {
     width: calc(100% - 36px);
@@ -113,6 +194,7 @@
     font-size: 10px;
   }
 
+  /* Hero section */
   .hero-section {
     min-height: auto;
     padding-top: 115px;
@@ -169,6 +251,7 @@
     gap: 10px;
   }
 
+  /* Intro and skills */
   .intro-grid,
   .skills-grid {
     grid-template-columns: 1fr;
@@ -179,6 +262,7 @@
     font-size: 18px;
   }
 
+  /* Highlight cards */
   .highlight-grid {
     grid-template-columns: 1fr;
   }
@@ -187,11 +271,13 @@
     min-height: 270px;
   }
 
+  /* Contact */
   .contact-cta-inner {
     align-items: flex-start;
     flex-direction: column;
   }
 
+  /* Footer */
   .footer-main {
     grid-template-columns: 1fr 1fr;
     gap: 40px 20px;
@@ -207,6 +293,7 @@
     align-items: center;
   }
 
+  /* Vision section */
   .vision-quote {
     font-size: 80px;
   }
@@ -216,13 +303,18 @@
   }
 }
 
+/* =========================================
+   ACCESSIBILITY
+   REDUCED MOTION
+========================================= */
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     scroll-behavior: auto !important;
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 
   .reveal {
@@ -236,46 +328,46 @@
 ========================================= */
 
 @media (max-width: 1000px) {
-    .records-layout {
-        grid-template-columns: 1fr;
-    }
+  .records-layout {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 700px) {
-    .records-page {
-        width: 100%;
-        margin-left: 0;
-        margin-right: 0;
-        padding: 20px 15px;
-    }
+  .records-page {
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+    padding: 20px 15px;
+  }
 
-    .records-layout {
-        grid-template-columns: minmax(0, 1fr);
-    }
+  .records-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
 
-    .record-form-grid {
-        grid-template-columns: 1fr;
-    }
+  .record-form-grid {
+    grid-template-columns: 1fr;
+  }
 
-    .record-field.full-width,
-    .checkbox-field {
-        grid-column: auto;
-    }
+  .record-field.full-width,
+  .checkbox-field {
+    grid-column: auto;
+  }
 
-    .records-panel {
-        padding: 17px;
-    }
+  .records-panel {
+    padding: 17px;
+  }
 
-    .record-card-main {
-        flex-direction: column;
-    }
+  .record-card-main {
+    flex-direction: column;
+  }
 
-    .records-search {
-        max-width: none;
-    }
+  .records-search {
+    max-width: none;
+  }
 
-    .records-toolbar {
-        align-items: stretch;
-        flex-direction: column;
-    }
+  .records-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
 }
