@@ -1,0 +1,281 @@
+
+@media (max-width: 1100px) {
+  .nav-menu {
+    gap: 14px;
+  }
+
+  .nav-link {
+    font-size: 11px;
+  }
+
+  .hero-grid {
+    gap: 35px;
+  }
+
+  .card-top {
+    left: -25px;
+  }
+
+  .card-bottom {
+    right: -20px;
+  }
+
+  .intro-grid,
+  .skills-grid {
+    gap: 55px;
+  }
+}
+
+@media (max-width: 900px) {
+  .container {
+    width: min(100% - 40px, var(--container));
+  }
+
+  .menu-toggle {
+    display: block;
+    z-index: 1002;
+  }
+
+  .nav-menu {
+    position: fixed;
+    inset: 0;
+    background: rgba(11,18,32,.99);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 26px;
+    visibility: hidden;
+    opacity: 0;
+    transition: .3s;
+    z-index: 1001;
+  }
+
+  .nav-menu.open {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .nav-link {
+    font-size: 18px;
+  }
+
+  .nav-cta {
+    margin-top: 10px;
+    font-size: 14px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(55px, 8vw, 75px);
+  }
+
+  .portrait-frame {
+    height: 420px;
+  }
+
+  .floating-card {
+    padding: 11px;
+  }
+
+  .intro-grid,
+  .skills-grid {
+    gap: 40px;
+  }
+
+  .highlight-grid {
+    gap: 14px;
+  }
+
+  .highlight-card {
+    padding: 25px 20px;
+  }
+}
+
+@media (max-width: 650px) {
+  .container {
+    width: calc(100% - 36px);
+  }
+
+  .section-padding {
+    padding: 75px 0;
+  }
+
+  .navbar {
+    min-height: 72px;
+  }
+
+  .brand-name {
+    font-size: 10px;
+  }
+
+  .hero-section {
+    min-height: auto;
+    padding-top: 115px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 65px;
+    padding-top: 15px;
+    padding-bottom: 70px;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(55px, 15vw, 80px);
+    letter-spacing: -2px;
+  }
+
+  .hero-profession {
+    font-size: 13px;
+  }
+
+  .hero-description {
+    font-size: 13px;
+  }
+
+  .hero-actions {
+    gap: 10px;
+  }
+
+  .btn {
+    padding: 11px 15px;
+    font-size: 11px;
+  }
+
+  .hero-visual {
+    width: 85%;
+    justify-self: center;
+  }
+
+  .portrait-frame {
+    height: 420px;
+  }
+
+  .card-top {
+    left: -35px;
+  }
+
+  .card-bottom {
+    right: -30px;
+  }
+
+  .hero-bottom-line {
+    font-size: 8px;
+    gap: 10px;
+  }
+
+  .intro-grid,
+  .skills-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .large-copy {
+    font-size: 18px;
+  }
+
+  .highlight-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .highlight-card {
+    min-height: 270px;
+  }
+
+  .contact-cta-inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 20px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+  }
+
+  .vision-quote {
+    font-size: 80px;
+  }
+
+  .vision-inner h2 {
+    font-size: 31px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* =========================================
+   RESPONSIVE RECORD MANAGEMENT LAYOUT
+========================================= */
+
+@media (max-width: 1000px) {
+    .records-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .records-page {
+        width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+        padding: 20px 15px;
+    }
+
+    .records-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .record-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .record-field.full-width,
+    .checkbox-field {
+        grid-column: auto;
+    }
+
+    .records-panel {
+        padding: 17px;
+    }
+
+    .record-card-main {
+        flex-direction: column;
+    }
+
+    .records-search {
+        max-width: none;
+    }
+
+    .records-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+}

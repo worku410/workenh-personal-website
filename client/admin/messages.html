@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1220">
+    <title>Messages Management | Workenh</title>
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="stylesheet" href="../css/admin-records.css">
+</head>
+<body data-module="messages">
+
+<div class="admin-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <h2>WORKENH</h2>
+            <span>ADMINISTRATION</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">Dashboard</a>
+            <a href="profile.html" class="nav-item">Profile</a>
+            <a href="education.html" class="nav-item">Education</a>
+            <a href="experience.html" class="nav-item">Experience</a>
+            <a href="skills.html" class="nav-item">Skills</a>
+            <a href="training.html" class="nav-item">Training</a>
+            <a href="projects.html" class="nav-item">Projects</a>
+            <a href="certificates.html" class="nav-item">Certificates</a>
+            <a href="gallery.html" class="nav-item">Gallery</a>
+            <a href="poetry.html" class="nav-item">Poetry</a>
+            <a href="messages.html" class="nav-item active">Messages</a>
+            <a href="achievements.html" class="nav-item">Achievements</a>
+            <a href="community-activities.html" class="nav-item">Community Activities</a>
+            <a href="social-links.html" class="nav-item">Social Links</a>
+            <a href="settings.html" class="nav-item">Settings</a>
+            <a href="activity-logs.html" class="nav-item">Activity Logs</a>
+        </nav>
+
+        <button type="button" id="logoutButton" class="logout-button">
+            Logout
+        </button>
+    </aside>
+
+    <main class="admin-main">
+
+        <header class="admin-topbar">
+            <div>
+                <h1>Contact Messages</h1>
+                <p>Manage visitor inquiries and respond professionally.</p>
+            </div>
+        </header>
+
+        <section class="records-page">
+
+            <div class="records-heading">
+                <div>
+                    <h2>Inbox Management</h2>
+                    <p>All messages received through your personal website.</p>
+                </div>
+
+                <button type="button" id="refreshMessages"
+                        class="btn-primary">
+                    Refresh Inbox
+                </button>
+            </div>
+
+            <div class="records-stats">
+                <div class="record-stat">
+                    <span>Total Messages</span>
+                    <strong id="totalMessages">0</strong>
+                </div>
+                <div class="record-stat">
+                    <span>Unread</span>
+                    <strong id="unreadMessages">0</strong>
+                </div>
+                <div class="record-stat">
+                    <span>Replied</span>
+                    <strong id="repliedMessages">0</strong>
+                </div>
+                <div class="record-stat">
+                    <span>Archived</span>
+                    <strong id="archivedMessages">0</strong>
+                </div>
+            </div>
+
+            <section class="records-list-card">
+
+                <div class="records-list-header">
+                    <h2>Inbox</h2>
+
+                    <div class="records-filters">
+                        <input type="search" id="messageSearch"
+                               placeholder="Search messages...">
+
+                        <select id="messageStatusFilter">
+                            <option value="">All Messages</option>
+                            <option value="unread">Unread</option>
+                            <option value="read">Read</option>
+                            <option value="replied">Replied</option>
+                            <option value="archived">Archived</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="messagesList" class="records-list">
+                    <p>Loading messages...</p>
+                </div>
+
+                <div id="messagePagination"
+                     class="records-pagination"></div>
+
+            </section>
+
+            <section class="record-form-card" id="messageDetails"
+                     hidden>
+
+                <div class="record-form-header">
+                    <h2>Message Details</h2>
+                    <p>Read the visitor's message and send a response.</p>
+                </div>
+
+                <div class="message-detail-content">
+
+                    <p><strong>Sender:</strong>
+                        <span id="detailName"></span>
+                    </p>
+
+                    <p><strong>Email:</strong>
+                        <span id="detailEmail"></span>
+                    </p>
+
+                    <p><strong>Subject:</strong>
+                        <span id="detailSubject"></span>
+                    </p>
+
+                    <p><strong>Date:</strong>
+                        <span id="detailDate"></span>
+                    </p>
+
+                    <p><strong>Status:</strong>
+                        <span id="detailStatus"></span>
+                    </p>
+
+                    <div class="form-group">
+                        <label>Original Message</label>
+                        <div id="detailMessage"
+                             class="message-body"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="replyMessage">Your Reply</label>
+                        <textarea id="replyMessage" rows="8"
+                            maxlength="10000"
+                            placeholder="Write your professional response..."></textarea>
+                    </div>
+
+                    <div id="replyFeedback" class="form-message"></div>
+
+                    <div class="form-actions">
+                        <button type="button" id="sendReplyButton"
+                                class="btn-primary">
+                            Send Reply
+                        </button>
+
+                        <button type="button" id="archiveMessageButton"
+                                class="btn-secondary">
+                            Archive
+                        </button>
+
+                        <button type="button" id="closeMessageButton"
+                                class="btn-secondary">
+                            Close
+                        </button>
+                    </div>
+
+                </div>
+            </section>
+
+        </section>
+    </main>
+</div>
+
+<script src="../js/api.js"></script>
+<script src="../js/messages-management.js"></script>
+
+</body>
+</html>

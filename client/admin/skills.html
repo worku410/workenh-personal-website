@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills Management | Workenh Admin</title>
+
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="stylesheet" href="../css/admin-records.css">
+</head>
+
+<body data-module="skills">
+    <div class="admin-layout">
+
+        <aside class="admin-sidebar">
+            <div class="admin-brand">
+                <h2>WORKENH<span>.</span></h2>
+                <small>ADMINISTRATION</small>
+            </div>
+
+            <nav class="admin-nav">
+                <a href="dashboard.html">Overview</a>
+                <a href="profile.html">My Profile</a>
+                <a href="education.html">Education</a>
+                <a href="experience.html">Experience</a>
+                <a href="skills.html" class="active">Skills</a>
+                <a href="projects.html">Projects</a>
+                <a href="certificates.html">Certificates</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="poetry.html">Poetry</a>
+                <a href="messages.html">Messages</a>
+            </nav>
+
+            <button class="admin-logout" onclick="
+                localStorage.removeItem('workenh_admin_token');
+                localStorage.removeItem('workenh_admin');
+                window.location.href='/admin/login.html';
+            ">Logout</button>
+        </aside>
+
+        <main class="admin-main records-page">
+            <header class="records-heading">
+                <div>
+                    <h1 id="pageHeading">Skills Management</h1>
+                    <p>Organize your technical, professional, and personal skills.</p>
+                </div>
+            </header>
+
+            <div class="records-layout">
+
+                <section class="records-panel" id="recordEditor">
+                    <h2 id="formTitle">Add New Skill</h2>
+
+                    <form id="recordForm">
+                        <div class="record-form-grid" id="recordFields"></div>
+
+                        <div class="record-form-actions">
+                            <button type="submit" class="record-primary-btn" id="saveRecord">
+                                Save Record
+                            </button>
+
+                            <button type="button" class="record-secondary-btn"
+                                id="cancelEdit" hidden>
+                                Cancel
+                            </button>
+                        </div>
+
+                        <p id="formMessage" class="record-message"></p>
+                    </form>
+                </section>
+
+                <section class="records-panel">
+                    <h2>My Skills</h2>
+
+                    <div class="records-toolbar">
+                        <input
+                            type="search"
+                            id="recordSearch"
+                            class="records-search"
+                            placeholder="Search skills..."
+                        >
+
+                        <span id="recordCount" class="record-count">0 records</span>
+                    </div>
+
+                    <div id="recordsList" class="records-list">
+                        <p class="records-loading">Loading...</p>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/admin-records.js"></script>
+</body>
+</html>

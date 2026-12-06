@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1220">
+    <title>Admin Login | Workenh</title>
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            background:
+                radial-gradient(circle at top right, #253653 0, transparent 40%),
+                #0b1220;
+            color: #f5f3ee;
+            font-family: Arial, sans-serif;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 440px;
+            padding: 42px;
+            border: 1px solid rgba(210, 176, 112, .3);
+            border-radius: 18px;
+            background: rgba(18, 29, 47, .96);
+            box-shadow: 0 25px 80px rgba(0,0,0,.35);
+        }
+
+        .brand {
+            color: #d7b77c;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 24px;
+            text-align: center;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            margin: 12px 0 30px;
+            color: #aab5c5;
+            text-align: center;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 8px;
+            color: #d8deea;
+            font-size: 13px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #34445c;
+            border-radius: 8px;
+            outline: none;
+            background: #101b2c;
+            color: white;
+            font-size: 15px;
+        }
+
+        input:focus {
+            border-color: #d7b77c;
+            box-shadow: 0 0 0 3px rgba(215,183,124,.12);
+        }
+
+        button {
+            width: 100%;
+            margin-top: 26px;
+            padding: 15px;
+            border: 0;
+            border-radius: 8px;
+            background: linear-gradient(120deg, #d7b77c, #f0d9a9);
+            color: #101827;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: .6;
+            cursor: wait;
+        }
+
+        #loginMessage {
+            min-height: 22px;
+            margin-top: 16px;
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .back-link {
+            display: block;
+            margin-top: 26px;
+            color: #d7b77c;
+            text-align: center;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .footer {
+            margin-top: 28px;
+            color: #718096;
+            text-align: center;
+            font-size: 11px;
+        }
+
+        @media (max-width: 480px) {
+            .login-card { padding: 30px 22px; }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="login-card">
+        <div class="brand">WORKENH</div>
+
+        <h1>Administrator Login</h1>
+
+        <p class="subtitle">
+            Secure access to your personal digital identity management system.
+        </p>
+
+        <form id="loginForm">
+            <label for="username">Username or Email</label>
+            <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="Enter your username or email"
+                autocomplete="username"
+                required
+            >
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+            >
+
+            <button type="submit" id="loginButton">
+                Sign In Securely
+            </button>
+
+            <p id="loginMessage" role="status" aria-live="polite"></p>
+        </form>
+
+        <a class="back-link" href="../index.html">
+            ← Return to public website
+        </a>
+
+        <p class="footer">
+            PRIVATE ADMINISTRATION PORTAL · WORKENH
+        </p>
+    </main>
+
+   <script src="../js/api.js"></script>
+<script src="../js/admin-login.js"></script>
+</body>
+</html>

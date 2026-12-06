@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1220">
+
+    <title>Projects Management | Workenh Admin</title>
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="stylesheet" href="../css/admin-records.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body data-module="projects">
+
+<div class="admin-layout">
+
+    <aside class="admin-sidebar">
+        <div class="admin-brand">
+            <h2>WORKENH</h2>
+            <span>ADMINISTRATION</span>
+        </div>
+
+        <nav class="admin-nav">
+            <a href="dashboard.html" class="nav-item">Dashboard</a>
+            <a href="profile.html" class="nav-item">Profile</a>
+            <a href="education.html" class="nav-item">Education</a>
+            <a href="experience.html" class="nav-item">Experience</a>
+            <a href="skills.html" class="nav-item">Skills</a>
+            <a href="training.html" class="nav-item">Training</a>
+            <a href="projects.html" class="nav-item active">Projects</a>
+            <a href="certificates.html" class="nav-item">Certificates</a>
+            <a href="gallery.html" class="nav-item">Gallery</a>
+            <a href="poetry.html" class="nav-item">Poetry</a>
+            <a href="messages.html" class="nav-item">Messages</a>
+            <a href="login.html" class="nav-item">Logout</a>
+        </nav>
+    </aside>
+
+    <main class="admin-main records-page">
+
+        <header class="records-heading">
+            <div>
+                <span class="section-label">PROFESSIONAL PORTFOLIO</span>
+                <h1>Project Management</h1>
+                <p>Manage your engineering, technical and professional projects.</p>
+            </div>
+        </header>
+
+        <div class="records-layout">
+
+            <!-- PROJECT FORM -->
+
+            <section class="records-panel" id="recordEditor">
+
+                <div class="panel-heading">
+                    <h2 id="formTitle">Add New Project</h2>
+                    <p>Enter your project information below.</p>
+                </div>
+
+                <form id="projectForm">
+
+                    <div class="record-fields">
+
+                        <div class="record-field full-width">
+                            <label for="project_title">Project Title *</label>
+                            <input id="project_title" name="project_title"
+                                   type="text" maxlength="200" required>
+                        </div>
+
+                        <div class="record-field">
+                            <label for="category">Category</label>
+                            <input id="category" name="category" type="text"
+                                   maxlength="120"
+                                   placeholder="Engineering, Automation, Software...">
+                        </div>
+
+                        <div class="record-field">
+                            <label for="completion_date">Completion Date</label>
+                            <input id="completion_date" name="completion_date"
+                                   type="date">
+                        </div>
+
+                        <div class="record-field full-width">
+                            <label for="short_description">Short Description</label>
+                            <textarea id="short_description"
+                                      name="short_description"
+                                      maxlength="500" rows="3"></textarea>
+                        </div>
+
+                        <div class="record-field full-width">
+                            <label for="full_description">Full Description</label>
+                            <textarea id="full_description"
+                                      name="full_description"
+                                      rows="6"></textarea>
+                        </div>
+
+                        <div class="record-field full-width">
+                            <label for="technologies">Technologies Used</label>
+                            <input id="technologies" name="technologies"
+                                   type="text"
+                                   placeholder="PLC, MATLAB, SolidWorks...">
+                        </div>
+
+                        <div class="record-field full-width">
+                            <label for="project_image">Project Image Path</label>
+                            <input id="project_image" name="project_image"
+                                   type="text" maxlength="500"
+                                   placeholder="/uploads/projects/project.jpg">
+                            <small>Enter an existing image path. Image upload can be added separately.</small>
+                        </div>
+
+                        <div class="record-field">
+                            <label for="project_url">Project URL</label>
+                            <input id="project_url" name="project_url"
+                                   type="url" maxlength="500"
+                                   placeholder="https://example.com">
+                        </div>
+
+                        <div class="record-field">
+                            <label for="github_url">GitHub URL</label>
+                            <input id="github_url" name="github_url"
+                                   type="url" maxlength="500"
+                                   placeholder="https://github.com/username/project">
+                        </div>
+
+                        <div class="record-field">
+                            <label for="status">Project Status</label>
+                            <select id="status" name="status">
+                                <option value="draft">Draft</option>
+                                <option value="published">Published</option>
+                                <option value="archived">Archived</option>
+                            </select>
+                        </div>
+
+                        <div class="record-field">
+                            <label for="display_order">Display Order</label>
+                            <input id="display_order" name="display_order"
+                                   type="number" min="0" step="1" value="0">
+                        </div>
+
+                        <div class="record-field checkbox-field">
+                            <label>
+                                <input type="checkbox" id="featured" name="featured">
+                                Feature this project on the website
+                            </label>
+                        </div>
+
+                    </div>
+
+                    <div id="formMessage" class="record-message"></div>
+
+                    <div class="record-form-actions">
+                        <button type="submit" id="saveProject"
+                                class="record-btn save">
+                            Save Project
+                        </button>
+
+                        <button type="button" id="cancelEdit"
+                                class="record-btn cancel" hidden>
+                            Cancel
+                        </button>
+                    </div>
+
+                </form>
+            </section>
+
+            <!-- PROJECT RECORDS -->
+
+            <section class="records-panel">
+
+                <div class="panel-heading">
+                    <h2>Project Portfolio</h2>
+                    <p>View, edit, publish, feature or archive projects.</p>
+                </div>
+
+                <div class="records-toolbar">
+                    <input type="search" id="projectSearch"
+                           placeholder="Search projects...">
+
+                    <select id="statusFilter">
+                        <option value="">All statuses</option>
+                        <option value="draft">Draft</option>
+                        <option value="published">Published</option>
+                        <option value="archived">Archived</option>
+                    </select>
+
+                    <span id="projectCount">0 projects</span>
+                </div>
+
+                <div id="projectsList">
+                    <p class="records-loading">Loading projects...</p>
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+</div>
+
+<script src="../js/project-management.js"></script>
+
+</body>
+</html>

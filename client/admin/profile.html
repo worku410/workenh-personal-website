@@ -1,0 +1,883 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Workenh Personal Website Admin Profile Management">
+
+    <title>Profile Management | Workenh</title>
+
+    <link rel="stylesheet" href="../css/admin.css">
+
+    <style>
+        /* =====================================================
+           PROFILE MANAGEMENT
+        ===================================================== */
+
+        .profile-editor {
+            max-width: 1050px;
+            margin: 35px auto;
+            width: 92%;
+        }
+
+        .editor-heading {
+            margin-bottom: 25px;
+        }
+
+        .editor-heading h1 {
+            margin: 12px 0;
+            font-size: 28px;
+        }
+
+        .editor-heading p {
+            color: #a2afc1;
+            line-height: 1.6;
+        }
+
+        .eyebrow {
+            color: #d7b77c;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .editor-card {
+            padding: 28px;
+            margin-bottom: 22px;
+            border: 1px solid #293a50;
+            border-radius: 13px;
+            background: #121e30;
+        }
+
+        .editor-card h2 {
+            margin-bottom: 22px;
+            color: #d7b77c;
+            font-size: 17px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            color: #c5cedb;
+            font-size: 12px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #34445c;
+            border-radius: 7px;
+            outline: none;
+            background: #0d1829;
+            color: #f5f3ee;
+            font: inherit;
+            font-size: 13px;
+        }
+
+        .form-group textarea {
+            min-height: 110px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #d7b77c;
+        }
+
+        .photo-preview {
+            width: 125px;
+            height: 125px;
+            margin-top: 12px;
+            border: 1px solid #34445c;
+            border-radius: 12px;
+            object-fit: cover;
+            background: #0b1220;
+        }
+
+        .cover-photo-preview {
+            width: 100%;
+            max-width: 420px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-top: 12px;
+        }
+
+        .publish-control {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #c5cedb;
+            font-size: 13px;
+        }
+
+        .publish-control input {
+            accent-color: #d7b77c;
+            width: 17px;
+            height: 17px;
+        }
+
+        .editor-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .editor-button {
+            padding: 13px 22px;
+            border: 1px solid #d7b77c;
+            border-radius: 7px;
+            background: #d7b77c;
+            color: #101827;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .editor-button.secondary {
+            background: transparent;
+            color: #d7b77c;
+        }
+
+        .editor-button:disabled {
+            opacity: .6;
+            cursor: wait;
+        }
+
+        #formMessage {
+            margin-top: 18px;
+            min-height: 22px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        /* =====================================================
+           FILE UPLOAD SECTION
+        ===================================================== */
+
+        .upload-section-intro {
+            color: #a2afc1;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-top: -10px;
+            margin-bottom: 22px;
+        }
+
+        .upload-card {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            padding: 20px;
+            margin-bottom: 16px;
+            border: 1px solid #293a50;
+            border-radius: 12px;
+            background: #0d1829;
+        }
+
+        .upload-preview {
+            width: 115px;
+            height: 115px;
+            flex-shrink: 0;
+            overflow: hidden;
+            border-radius: 50%;
+            background: #202c40;
+            border: 2px solid #d7b77c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #d7b77c;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .upload-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cover-preview {
+            width: 170px;
+            height: 105px;
+            border-radius: 10px;
+        }
+
+        .upload-details {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .upload-details h3 {
+            color: #f1f1f1;
+            margin-bottom: 7px;
+            font-size: 15px;
+        }
+
+        .upload-details p {
+            color: #a2afc1;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .upload-details input[type="file"] {
+            display: block;
+            max-width: 100%;
+            margin-top: 13px;
+            color: #d5d5d5;
+            font-size: 12px;
+        }
+
+        .upload-details input[type="file"]::file-selector-button {
+            padding: 9px 14px;
+            margin-right: 10px;
+            border: 1px solid #d7b77c;
+            border-radius: 7px;
+            background: transparent;
+            color: #d7b77c;
+            cursor: pointer;
+        }
+
+        .upload-status {
+            margin-top: 10px;
+            min-height: 18px;
+            font-size: 12px;
+            line-height: 1.5;
+            color: #d7b77c;
+        }
+
+        .upload-status.error {
+            color: #ff7777;
+        }
+
+        .upload-status.success {
+            color: #69d6a0;
+        }
+
+        .resume-icon {
+            width: 75px;
+            height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border: 1px solid #d7b77c;
+            border-radius: 9px;
+            color: #e6c98f;
+            font-weight: 700;
+            background: #202536;
+        }
+
+        .upload-note {
+            padding: 13px;
+            margin-top: 15px;
+            border-left: 3px solid #d7b77c;
+            background: rgba(215, 183, 124, 0.06);
+            color: #a2afc1;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 650px) {
+
+            .profile-editor {
+                width: 94%;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .editor-card {
+                padding: 20px;
+            }
+
+            .upload-card {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .upload-preview {
+                width: 100px;
+                height: 100px;
+            }
+
+            .cover-preview {
+                width: 100%;
+                height: 125px;
+            }
+
+            .editor-actions {
+                flex-direction: column;
+            }
+
+            .editor-button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="admin-layout">
+
+        <!-- =================================================
+             SIDEBAR
+        ================================================== -->
+
+        <aside class="sidebar">
+
+            <div class="brand">
+
+                <span class="brand-symbol">W.</span>
+
+                <div>
+                    <strong>WORKENH</strong>
+                    <small>ADMINISTRATION</small>
+                </div>
+
+            </div>
+
+            <div class="sidebar-label">WORKSPACE</div>
+
+            <nav class="sidebar-nav">
+
+                <a href="dashboard.html" class="nav-item">
+                    ▦ <span>Overview</span>
+                </a>
+
+                <a href="profile.html" class="nav-item active">
+                    ◉ <span>My Profile</span>
+                </a>
+
+                <a href="projects.html" class="nav-item">
+                    ◇ <span>Projects</span>
+                </a>
+
+                <a href="certificates.html" class="nav-item">
+                    ▧ <span>Certificates</span>
+                </a>
+
+                <a href="gallery.html" class="nav-item">
+                    ▣ <span>Gallery</span>
+                </a>
+
+                <a href="poetry.html" class="nav-item">
+                    ✎ <span>Poetry</span>
+                </a>
+
+                <a href="messages.html" class="nav-item">
+                    ✉ <span>Messages</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="secure-label">
+                    ● SECURE ADMIN AREA
+                </div>
+
+                <a href="../index.html" class="website-link">
+                    ↗ View Public Website
+                </a>
+
+                <button id="logoutButton" class="logout-button">
+                    ↪ Sign Out
+                </button>
+
+            </div>
+
+        </aside>
+
+        <!-- =================================================
+             MAIN CONTENT
+        ================================================== -->
+
+        <main class="main-area">
+
+            <header class="topbar">
+
+                <a href="dashboard.html" class="website-link">
+                    ← Dashboard
+                </a>
+
+                <div class="admin-indicator">
+                    <span class="status-dot"></span>
+                    Administrator
+                </div>
+
+            </header>
+
+            <section class="profile-editor">
+
+                <!-- PAGE HEADING -->
+
+                <div class="editor-heading">
+
+                    <span class="eyebrow">
+                        PERSONAL IDENTITY
+                    </span>
+
+                    <h1>Profile Management</h1>
+
+                    <p>
+                        Manage the professional information displayed
+                        on your public website.
+                    </p>
+
+                </div>
+
+                <form id="profileForm">
+
+                    <!-- =====================================
+                         01. BASIC INFORMATION
+                    ====================================== -->
+
+                    <div class="editor-card">
+
+                        <h2>01 — Basic Information</h2>
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="full_name">
+                                    Full Name *
+                                </label>
+
+                                <input
+                                    id="full_name"
+                                    name="full_name"
+                                    required
+                                    maxlength="180"
+                                >
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="professional_title">
+                                    Professional Title
+                                </label>
+
+                                <input
+                                    id="professional_title"
+                                    name="professional_title"
+                                    maxlength="255"
+                                >
+
+                            </div>
+
+                            <div class="form-group full">
+
+                                <label for="short_bio">
+                                    Short Biography
+                                </label>
+
+                                <textarea
+                                    id="short_bio"
+                                    name="short_bio"
+                                ></textarea>
+
+                            </div>
+
+                            <div class="form-group full">
+
+                                <label for="biography">
+                                    Full Biography
+                                </label>
+
+                                <textarea
+                                    id="biography"
+                                    name="biography"
+                                    style="min-height:180px"
+                                ></textarea>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="location">
+                                    Location
+                                </label>
+
+                                <input
+                                    id="location"
+                                    name="location"
+                                >
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="email">
+                                    Public Email
+                                </label>
+
+                                <input
+                                    id="email"
+                                    name="email"
+                                    type="email"
+                                >
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="phone">
+                                    Phone
+                                </label>
+
+                                <input
+                                    id="phone"
+                                    name="phone"
+                                    type="tel"
+                                >
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- =====================================
+                         02. PROFILE MEDIA UPLOADS
+                    ====================================== -->
+
+                    <div class="editor-card">
+
+                        <h2>02 — Profile Media & Documents</h2>
+
+                        <p class="upload-section-intro">
+                            Upload professional photographs and your
+                            CV. Your files will be stored securely
+                            in the website upload directories.
+                        </p>
+
+                        <!-- PROFILE IMAGE -->
+
+                        <div class="upload-card">
+
+                            <div class="upload-preview">
+
+                                <img
+                                    id="profilePreview"
+                                    src=""
+                                    alt="Profile photo preview"
+                                    hidden
+                                >
+
+                                <span id="profileImagePlaceholder">
+                                    Profile Photo
+                                </span>
+
+                            </div>
+
+                            <div class="upload-details">
+
+                                <h3>Professional Profile Photo</h3>
+
+                                <p>
+                                    Upload a professional photograph.
+                                    Accepted formats: JPG, PNG and WEBP.
+                                    Maximum size: 5 MB.
+                                </p>
+
+                                <input
+                                    type="file"
+                                    id="profileImageUpload"
+                                    accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                                >
+
+                                <div
+                                    id="profileImageStatus"
+                                    class="upload-status"
+                                    role="status"
+                                    aria-live="polite"
+                                ></div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- COVER IMAGE -->
+
+                        <div class="upload-card">
+
+                            <div class="upload-preview cover-preview">
+
+                                <img
+                                    id="coverPreview"
+                                    src=""
+                                    alt="Cover photo preview"
+                                    hidden
+                                >
+
+                                <span id="coverImagePlaceholder">
+                                    Cover Photo
+                                </span>
+
+                            </div>
+
+                            <div class="upload-details">
+
+                                <h3>Website Cover Photo</h3>
+
+                                <p>
+                                    Upload a wide professional background
+                                    photograph. JPG, PNG or WEBP.
+                                    Maximum size: 5 MB.
+                                </p>
+
+                                <input
+                                    type="file"
+                                    id="coverImageUpload"
+                                    accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                                >
+
+                                <div
+                                    id="coverImageStatus"
+                                    class="upload-status"
+                                    role="status"
+                                    aria-live="polite"
+                                ></div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- RESUME -->
+
+                        <div class="upload-card">
+
+                            <div class="resume-icon">
+                                PDF
+                            </div>
+
+                            <div class="upload-details">
+
+                                <h3>Professional CV / Resume</h3>
+
+                                <p>
+                                    Upload your latest professional CV.
+                                    PDF format only. Maximum size: 5 MB.
+                                </p>
+
+                                <input
+                                    type="file"
+                                    id="resumeUpload"
+                                    accept=".pdf,application/pdf"
+                                >
+
+                                <div
+                                    id="resumeStatus"
+                                    class="upload-status"
+                                    role="status"
+                                    aria-live="polite"
+                                ></div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="upload-note">
+                            <strong>Important:</strong>
+                            After uploading a file, click Save Profile
+                            below to save its path in your profile.
+                            Uploading a file alone does not update
+                            the database profile record.
+                        </div>
+
+                        <!-- FILE PATH FIELDS -->
+
+                        <div class="form-grid" style="margin-top:25px;">
+
+                            <div class="form-group full">
+
+                                <label for="profile_image">
+                                    Profile Image Path or URL
+                                </label>
+
+                                <input
+                                    id="profile_image"
+                                    name="profile_image"
+                                    placeholder="/uploads/profile/example.jpg"
+                                >
+
+                            </div>
+
+                            <div class="form-group full">
+
+                                <label for="cover_image">
+                                    Cover Image Path or URL
+                                </label>
+
+                                <input
+                                    id="cover_image"
+                                    name="cover_image"
+                                    placeholder="/uploads/profile/example-cover.jpg"
+                                >
+
+                            </div>
+
+                            <div class="form-group full">
+
+                                <label for="resume_file">
+                                    CV / Resume File Path or URL
+                                </label>
+
+                                <input
+                                    id="resume_file"
+                                    name="resume_file"
+                                    placeholder="/uploads/profile/example-cv.pdf"
+                                >
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- =====================================
+                         03. PROFESSIONAL LINKS
+                    ====================================== -->
+
+                    <div class="editor-card">
+
+                        <h2>03 — Professional Links</h2>
+
+                        <div class="form-grid">
+
+                            <div class="form-group full">
+
+                                <label for="linkedin_url">
+                                    LinkedIn URL
+                                </label>
+
+                                <input
+                                    id="linkedin_url"
+                                    name="linkedin_url"
+                                    type="url"
+                                >
+
+                            </div>
+
+                            <div class="form-group full">
+
+                                <label for="website_url">
+                                    Personal Website URL
+                                </label>
+
+                                <input
+                                    id="website_url"
+                                    name="website_url"
+                                    type="url"
+                                >
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- =====================================
+                         04. PUBLISHING SETTINGS
+                    ====================================== -->
+
+                    <div class="editor-card">
+
+                        <h2>04 — Publishing Settings</h2>
+
+                        <label class="publish-control">
+
+                            <input
+                                type="checkbox"
+                                id="is_published"
+                            >
+
+                            Display my profile on the public website
+
+                        </label>
+
+                        <p style="
+                            color:#a2afc1;
+                            font-size:12px;
+                            margin-top:12px;
+                            line-height:1.6;
+                        ">
+                            Unpublishing your profile hides it from
+                            the public profile API.
+                        </p>
+
+                        <div class="editor-actions">
+
+                            <button
+                                type="button"
+                                class="editor-button secondary"
+                                id="reloadButton"
+                            >
+                                Reload Information
+                            </button>
+
+                            <button
+                                type="submit"
+                                class="editor-button"
+                                id="saveButton"
+                            >
+                                Save Profile
+                            </button>
+
+                        </div>
+
+                        <p
+                            id="formMessage"
+                            role="status"
+                            aria-live="polite"
+                        ></p>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- =============================================
+         JAVASCRIPT
+    ============================================== -->
+
+    <script src="../js/api.js"></script>
+    <script src="../js/profile-management.js"></script>
+    <script src="../js/profile-uploads.js"></script>
+
+</body>
+
+</html>

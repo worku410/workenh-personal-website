@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Training Management | Workenh Admin</title>
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="stylesheet" href="../css/admin-records.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body data-module="training">
+
+    <div class="admin-layout">
+
+        <aside class="admin-sidebar">
+
+            <div class="admin-brand">
+                <h2>WORKENH</h2>
+                <span>ADMINISTRATION</span>
+            </div>
+
+            <nav class="admin-nav">
+
+                <a href="dashboard.html" class="nav-item">
+                    Dashboard
+                </a>
+
+                <a href="profile.html" class="nav-item">
+                    Profile
+                </a>
+
+                <a href="education.html" class="nav-item">
+                    Education
+                </a>
+
+                <a href="experience.html" class="nav-item">
+                    Experience
+                </a>
+
+                <a href="skills.html" class="nav-item">
+                    Skills
+                </a>
+
+                <a href="training.html" class="nav-item active">
+                    Training
+                </a>
+
+                <a href="projects.html" class="nav-item">
+                    Projects
+                </a>
+
+                <a href="certificates.html" class="nav-item">
+                    Certificates
+                </a>
+
+                <a href="gallery.html" class="nav-item">
+                    Gallery
+                </a>
+
+                <a href="poetry.html" class="nav-item">
+                    Poetry
+                </a>
+
+                <a href="messages.html" class="nav-item">
+                    Messages
+                </a>
+
+                <a href="login.html" class="nav-item">
+                    Logout
+                </a>
+
+            </nav>
+
+        </aside>
+
+        <main class="admin-main records-page">
+
+            <header class="records-heading">
+
+                <div>
+                    <span class="section-label">
+                        PROFESSIONAL DEVELOPMENT
+                    </span>
+
+                    <h1 id="pageHeading">
+                        Training Management
+                    </h1>
+
+                    <p>
+                        Manage your professional training,
+                        development programs, and certificates.
+                    </p>
+                </div>
+
+            </header>
+
+            <div class="records-layout">
+
+                <!-- TRAINING FORM -->
+
+                <section class="records-panel" id="recordEditor">
+
+                    <div class="panel-heading">
+                        <h2 id="formTitle">Add New Training</h2>
+
+                        <p>
+                            Enter your training information below.
+                        </p>
+                    </div>
+
+                    <form id="recordForm">
+
+                        <div
+                            class="record-fields"
+                            id="recordFields">
+                        </div>
+
+                        <div
+                            id="formMessage"
+                            class="record-message">
+                        </div>
+
+                        <div class="record-form-actions">
+
+                            <button
+                                type="submit"
+                                id="saveRecord"
+                                class="record-btn save">
+                                Save Record
+                            </button>
+
+                            <button
+                                type="button"
+                                id="cancelEdit"
+                                class="record-btn cancel"
+                                hidden>
+                                Cancel
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+                <!-- TRAINING RECORDS -->
+
+                <section class="records-panel">
+
+                    <div class="panel-heading">
+                        <h2>Training Records</h2>
+
+                        <p>
+                            View, edit, publish, or remove your training records.
+                        </p>
+                    </div>
+
+                    <div class="records-toolbar">
+
+                        <input
+                            type="search"
+                            id="recordSearch"
+                            placeholder="Search training records..."
+                        >
+
+                        <span id="recordCount">
+                            0 records
+                        </span>
+
+                    </div>
+
+                    <div id="recordsList">
+
+                        <p class="records-loading">
+                            Loading training records...
+                        </p>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="../js/admin-records.js"></script>
+
+</body>
+</html>

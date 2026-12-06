@@ -1,0 +1,467 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1220">
+    <title>Admin Dashboard | Workenh</title>
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+
+<body>
+    <div class="admin-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="brand">
+                <span class="brand-symbol">W.</span>
+                <div>
+                    <strong>WORKENH</strong>
+                    <small>ADMINISTRATION</small>
+                </div>
+            </div>
+
+            <div class="sidebar-label">WORKSPACE</div>
+
+            <nav class="sidebar-nav">
+                <a href="#overview" class="nav-item active">
+                    ▦ <span>Overview</span>
+                </a>
+
+                <a href="#profile" class="nav-item">
+                    ◉ <span>My Profile</span>
+                </a>
+
+                <a href="education.html" class="nav-item">
+                    🎓 <span>Education</span>
+                </a>
+
+                <a href="experience.html" class="nav-item">
+                    💼 <span>Experience</span>
+                </a>
+
+                <a href="skills.html" class="nav-item">
+                    ⚙ <span>Skills</span>
+                </a>
+
+                <a href="training.html" class="nav-item">
+                    ▤ <span>Training</span>
+                </a>
+
+                <a href="#content" class="nav-item">
+                    ▤ <span>Content Management</span>
+                </a>
+
+                <a href="#portfolio" class="nav-item">
+                    ◇ <span>Portfolio</span>
+                </a>
+
+                <a href="#messages" class="nav-item">
+                    ✉ <span>Messages</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="secure-label">
+                    ● SECURE ADMIN AREA
+                </div>
+
+                <a href="../index.html" class="website-link">
+                    ↗ View Public Website
+                </a>
+
+                <button id="logoutButton" class="logout-button">
+                    ↪ Sign Out
+                </button>
+
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-area">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+
+                <button
+                    class="menu-button"
+                    id="menuButton"
+                    aria-label="Toggle sidebar">
+                    ☰
+                </button>
+
+                <div>
+                    <span class="topbar-label">
+                        PERSONAL DIGITAL IDENTITY
+                    </span>
+
+                    <h2>Administration Dashboard</h2>
+                </div>
+
+                <div class="admin-indicator">
+                    <span class="status-dot"></span>
+                    <span>Administrator</span>
+                </div>
+
+            </header>
+
+            <div class="dashboard-content" id="overview">
+
+                <!-- WELCOME SECTION -->
+                <section class="welcome-section">
+
+                    <div>
+                        <span class="eyebrow">
+                            YOUR DIGITAL WORKSPACE
+                        </span>
+
+                        <h1>
+                            Welcome back,
+                            <span id="adminName">Administrator</span>.
+                        </h1>
+
+                        <p>
+                            Manage your professional identity,
+                            portfolio and website content from one place.
+                        </p>
+                    </div>
+
+                    <div class="welcome-mark">W.</div>
+
+                </section>
+
+                <!-- SECTION HEADING -->
+                <section class="section-heading">
+
+                    <div>
+                        <span class="eyebrow">CONTROL CENTER</span>
+                        <h2>Website Management</h2>
+                    </div>
+
+                    <span class="live-status">
+                        ● SYSTEM CONNECTED
+                    </span>
+
+                </section>
+
+                <!-- MANAGEMENT CARDS -->
+                <section class="management-grid" id="content">
+
+                    <!-- PROFILE -->
+                    <a href="profile.html"
+                       class="management-card"
+                       id="profile">
+
+                        <span class="card-icon">◉</span>
+
+                        <h3>Profile Management</h3>
+
+                        <p>
+                            Update your name, professional title,
+                            biography and contact information.
+                        </p>
+
+                        <span class="card-link">
+                            Manage profile →
+                        </span>
+
+                    </a>
+
+                    <!-- PROJECTS -->
+                    <a href="projects.html"
+                       class="management-card"
+                       id="portfolio">
+
+                        <span class="card-icon">◇</span>
+
+                        <h3>Projects</h3>
+
+                        <p>
+                            Showcase engineering, technical
+                            and professional projects.
+                        </p>
+
+                        <span class="card-link">
+                            Manage projects →
+                        </span>
+
+                    </a>
+
+                    <!-- CERTIFICATES -->
+                    <a href="certificates.html"
+                       class="management-card">
+
+                        <span class="card-icon">▧</span>
+
+                        <h3>Certificates</h3>
+
+                        <p>
+                            Manage qualifications, training
+                            certificates and awards.
+                        </p>
+
+                        <span class="card-link">
+                            Manage certificates →
+                        </span>
+
+                    </a>
+
+                    <!-- GALLERY -->
+                    <a href="gallery.html"
+                       class="management-card">
+
+                        <span class="card-icon">▣</span>
+
+                        <h3>Gallery</h3>
+
+                        <p>
+                            Manage professional photographs
+                            and visual content.
+                        </p>
+
+                        <span class="card-link">
+                            Manage gallery →
+                        </span>
+
+                    </a>
+
+                    <!-- POETRY -->
+                    <a href="poetry.html"
+                       class="management-card">
+
+                        <span class="card-icon">✎</span>
+
+                        <h3>Creativity & Poetry</h3>
+
+                        <p>
+                            Publish your creative writing
+                            and Amharic poetry.
+                        </p>
+
+                        <span class="card-link">
+                            Manage poetry →
+                        </span>
+
+                    </a>
+
+                    <!-- CONTACT MESSAGES -->
+                    <a href="messages.html"
+                       class="management-card"
+                       id="messages">
+
+                        <span class="card-icon">✉</span>
+
+                        <h3>Contact Messages</h3>
+
+                        <p>
+                            Review messages received through
+                            your public website.
+                        </p>
+
+                        <span class="card-link">
+                            View messages →
+                        </span>
+
+                    </a>
+
+                    <!-- ACHIEVEMENTS - COMING SOON -->
+                    <div class="management-card coming-soon-card">
+
+                        <span class="card-icon">🏆</span>
+
+                        <h3>Achievements</h3>
+
+                        <p>
+                            Manage professional achievements,
+                            awards and recognition.
+                        </p>
+
+                        <span class="card-link">
+                            Manage achievements →
+                        </span>
+
+                        <span class="coming-soon-badge">
+                            Coming Soon
+                        </span>
+
+                    </div>
+
+                    <!-- COMMUNITY ACTIVITIES - COMING SOON -->
+                    <div class="management-card coming-soon-card">
+
+                        <span class="card-icon">🤝</span>
+
+                        <h3>Community Activities</h3>
+
+                        <p>
+                            Showcase community participation
+                            and contributions.
+                        </p>
+
+                        <span class="card-link">
+                            Manage activities →
+                        </span>
+
+                        <span class="coming-soon-badge">
+                            Coming Soon
+                        </span>
+
+                    </div>
+
+                    <!-- SOCIAL LINKS - COMING SOON -->
+                    <div class="management-card coming-soon-card">
+
+                        <span class="card-icon">🌐</span>
+
+                        <h3>Social Links</h3>
+
+                        <p>
+                            Manage your professional
+                            social media profiles.
+                        </p>
+
+                        <span class="card-link">
+                            Manage links →
+                        </span>
+
+                        <span class="coming-soon-badge">
+                            Coming Soon
+                        </span>
+
+                    </div>
+
+                    <!-- WEBSITE SETTINGS - COMING SOON -->
+                    <div class="management-card coming-soon-card">
+
+                        <span class="card-icon">⚙</span>
+
+                        <h3>Website Settings</h3>
+
+                        <p>
+                            Configure website title, description,
+                            theme and footer.
+                        </p>
+
+                        <span class="card-link">
+                            Manage settings →
+                        </span>
+
+                        <span class="coming-soon-badge">
+                            Coming Soon
+                        </span>
+
+                    </div>
+
+                    <!-- ACTIVITY LOGS - COMING SOON -->
+                    <div class="management-card coming-soon-card">
+
+                        <span class="card-icon">📋</span>
+
+                        <h3>Activity Logs</h3>
+
+                        <p>
+                            Review administrator actions
+                            and website management history.
+                        </p>
+
+                        <span class="card-link">
+                            View activity →
+                        </span>
+
+                        <span class="coming-soon-badge">
+                            Coming Soon
+                        </span>
+
+                    </div>
+
+                </section>
+
+                <!-- ADMINISTRATOR PROFILE -->
+                <section class="profile-overview">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <span class="eyebrow">
+                                ACCOUNT INFORMATION
+                            </span>
+
+                            <h2>Administrator Profile</h2>
+                        </div>
+
+                    </div>
+
+                    <div class="profile-panel">
+
+                        <div>
+                            <span class="profile-label">
+                                FULL NAME
+                            </span>
+
+                            <strong id="profileAdminName">
+                                Loading...
+                            </strong>
+                        </div>
+
+                        <div>
+                            <span class="profile-label">
+                                USERNAME
+                            </span>
+
+                            <strong id="profileUsername">
+                                Loading...
+                            </strong>
+                        </div>
+
+                        <div>
+                            <span class="profile-label">
+                                ACCESS ROLE
+                            </span>
+
+                            <strong id="profileRole">
+                                Loading...
+                            </strong>
+                        </div>
+
+                        <div>
+                            <span class="profile-label">
+                                SESSION STATUS
+                            </span>
+
+                            <strong class="session-active"
+                                    id="sessionStatus">
+                                Checking...
+                            </strong>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- FOOTER -->
+                <footer class="dashboard-footer">
+
+                    <span>
+                        WORKENH PERSONAL DIGITAL IDENTITY
+                    </span>
+
+                    <span>
+                        © <span id="currentYear"></span>
+                        All rights reserved.
+                    </span>
+
+                </footer>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- EXISTING DASHBOARD JAVASCRIPT -->
+  <script src="../js/api.js"></script>
+<script src="../js/admin-dashboard.js"></script>
+
+</body>
+</html>

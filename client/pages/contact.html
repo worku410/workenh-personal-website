@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Workenh Tadesse Byable for professional opportunities, collaboration and engineering discussions.">
+  <title>Contact | Workenh Tadesse Byable</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/pages.css">
+
+  <style>
+    .contact-layout {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 55px;
+      align-items: start;
+    }
+
+    .contact-information {
+      display: grid;
+      gap: 18px;
+      margin-top: 30px;
+    }
+
+    .contact-information-item {
+      padding: 20px;
+      background: var(--navy-light);
+      border: 1px solid var(--border);
+    }
+
+    .contact-information-item small {
+      display: block;
+      color: var(--gold);
+      letter-spacing: 1.5px;
+      font-size: 10px;
+      margin-bottom: 8px;
+    }
+
+    .contact-information-item strong,
+    .contact-information-item a {
+      color: var(--text);
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-form {
+      padding: 35px;
+      background: var(--navy-light);
+      border: 1px solid var(--border);
+    }
+
+    .contact-form h2 {
+      font-family: var(--font-heading);
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .contact-form > p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+      margin-bottom: 25px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      color: var(--text);
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      display: block;
+      width: 100%;
+      padding: 14px 15px;
+      color: var(--text);
+      background: var(--navy);
+      border: 1px solid var(--border);
+      border-radius: 0;
+      font: inherit;
+      font-size: 13px;
+      outline: none;
+      transition: border-color .25s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .form-group textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .form-status {
+      display: none;
+      margin-top: 18px;
+      padding: 13px 15px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .form-status.success {
+      display: block;
+      color: #b9e6c5;
+      background: rgba(45, 130, 75, .13);
+      border: 1px solid rgba(90, 180, 115, .35);
+    }
+
+    .form-status.error {
+      display: block;
+      color: #ffc0b8;
+      background: rgba(180, 60, 50, .12);
+      border: 1px solid rgba(200, 90, 80, .35);
+    }
+
+    .contact-submit {
+      width: 100%;
+      cursor: pointer;
+      border: none;
+    }
+
+    .contact-submit:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    @media (max-width: 750px) {
+      .contact-layout {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .contact-form {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="site-header" id="siteHeader">
+  <nav class="navbar container">
+    <a href="../index.html" class="brand">
+      <span class="brand-mark">W.</span>
+      <span class="brand-name">WORKENH<span> TADESSE</span></span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <div class="nav-menu" id="navMenu">
+      <a href="../index.html" class="nav-link">Home</a>
+      <a href="about.html" class="nav-link">About</a>
+      <a href="education.html" class="nav-link">Education</a>
+      <a href="experience.html" class="nav-link">Experience</a>
+      <a href="skills.html" class="nav-link">Skills</a>
+      <a href="training.html" class="nav-link">Training</a>
+      <a href="projects.html" class="nav-link">Projects</a>
+      <a href="achievements.html" class="nav-link">Achievements</a>
+      <a href="creativity.html" class="nav-link">Creativity</a>
+      <a href="gallery.html" class="nav-link">Gallery</a>
+      <a href="contact.html" class="nav-cta">Let's Connect ↗</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="page-hero" style="background-image:url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1800&q=85&auto=format&fit=crop')">
+    <div class="container page-hero-content reveal">
+      <div class="breadcrumb"><a href="../index.html">HOME</a> / CONTACT</div>
+      <span class="section-label">LET'S CONNECT</span>
+      <h1>Good connections<br><span class="gold-text">create opportunities.</span></h1>
+      <p>For professional discussions, collaboration, engineering opportunities and meaningful connections, feel free to get in touch.</p>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <div class="container contact-layout">
+
+      <div class="content-copy reveal">
+        <span class="section-label">01 / GET IN TOUCH</span>
+        <h2>Let's start a <span class="gold-text">conversation.</span></h2>
+        <p>
+          I welcome opportunities to connect with professionals,
+          organizations and individuals interested in engineering,
+          technology, innovation and collaboration.
+        </p>
+
+        <div class="contact-information">
+          <div class="contact-information-item">
+            <small>LOCATION</small>
+            <strong>Addis Ababa, Ethiopia</strong>
+          </div>
+ <div class="contact-information-item">
+            <small>phone</small>
+            <strong>+251921916204</strong>
+          </div>
+          <div class="contact-information-item">
+            <small>EMAIL</small>
+            <a href="mailto:keneantadesse730@gmail.com">keneantadesse730@gmail.com</a>
+          </div>
+
+          <div class="contact-information-item">
+            <small>LINKEDIN</small>
+            <a href="https://linkedin.com/in/workenh-tadesse-123398201" target="_blank" rel="noopener noreferrer">
+              Connect on LinkedIn ↗
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form reveal" id="contactForm">
+        <span class="section-label">02 / SEND A MESSAGE</span>
+        <h2>Send me a message.</h2>
+        <p>Complete the form below. Your message will be sent to my website's contact system.</p>
+
+        <div class="form-group">
+          <label for="sender_name">Full name *</label>
+          <input type="text" id="sender_name" name="sender_name" maxlength="150" required placeholder="Enter your full name">
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email address *</label>
+          <input type="email" id="email" name="email" maxlength="150" required placeholder="your@email.com">
+        </div>
+
+        <div class="form-group">
+          <label for="subject">Subject *</label>
+          <input type="text" id="subject" name="subject" maxlength="180" required placeholder="What would you like to discuss?">
+        </div>
+
+        <div class="form-group">
+          <label for="message">Your message *</label>
+          <textarea id="message" name="message" maxlength="5000" required placeholder="Write your message here..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary contact-submit" id="contactSubmit">
+          Send Message ↗
+        </button>
+
+        <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+      </form>
+
+    </div>
+  </section>
+
+  <section class="content-section dark-section">
+    <div class="container content-copy reveal">
+      <span class="section-label">03 / MY PROFESSIONAL INTERESTS</span>
+      <h2>Connecting through <span class="gold-text">shared ideas.</span></h2>
+      <p>Engineering · Technology · Innovation · Manufacturing · Entrepreneurship · Leadership</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-bottom">
+    <p>© <span id="currentYear"></span> Workenh Tadesse Byable.</p>
+    <p>DESIGNED WITH PURPOSE <span class="gold-text">✦</span></p>
+  </div>
+</footer>
+
+<script src="../js/navigation.js"></script>
+<script src="../js/main.js"></script>
+
+<script>
+  const contactForm = document.getElementById("contactForm");
+  const contactSubmit = document.getElementById("contactSubmit");
+  const formStatus = document.getElementById("formStatus");
+
+  contactForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    formStatus.className = "form-status";
+    formStatus.textContent = "";
+
+    const payload = {
+      sender_name: document.getElementById("sender_name").value.trim(),
+      email: document.getElementById("email").value.trim(),
+      subject: document.getElementById("subject").value.trim(),
+      message: document.getElementById("message").value.trim()
+    };
+
+    if (!payload.sender_name || !payload.email || !payload.subject || !payload.message) {
+      formStatus.className = "form-status error";
+      formStatus.textContent = "Please complete all required fields.";
+      return;
+    }
+
+    contactSubmit.disabled = true;
+    contactSubmit.textContent = "Sending...";
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(payload)
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || result.success === false) {
+        throw new Error(result.message || "Unable to send your message.");
+      }
+
+      formStatus.className = "form-status success";
+      formStatus.textContent = result.message || "Your message has been submitted successfully.";
+
+      contactForm.reset();
+
+    } catch (error) {
+      formStatus.className = "form-status error";
+      formStatus.textContent = error.message || "Something went wrong. Please try again later.";
+    } finally {
+      contactSubmit.disabled = false;
+      contactSubmit.textContent = "Send Message ↗";
+    }
+  });
+</script>
+<script src="../js/api.js"></script>
+<script src="../js/navigation.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

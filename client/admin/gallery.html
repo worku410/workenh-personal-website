@@ -1,0 +1,362 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1220">
+
+    <title>Gallery Management | Workenh</title>
+
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="stylesheet" href="../css/admin-records.css">
+
+    <style>
+        .gallery-preview {
+            width: 100%;
+            max-width: 220px;
+            height: 145px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-top: 10px;
+            display: none;
+            border: 1px solid rgba(212, 175, 115, .3);
+        }
+
+        .gallery-card {
+            display: grid;
+            grid-template-columns: 160px 1fr;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .gallery-card-image {
+            width: 160px;
+            height: 125px;
+            object-fit: cover;
+            border-radius: 10px;
+            background: #172235;
+        }
+
+        .gallery-filter {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .gallery-filter input,
+        .gallery-filter select {
+            min-width: 180px;
+        }
+
+        @media (max-width: 650px) {
+            .gallery-card {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-card-image {
+                width: 100%;
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+
+<body data-module="gallery">
+
+    <div class="admin-layout">
+
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <h2>WORKENH</h2>
+                <span>Administration</span>
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <a href="dashboard.html" class="nav-item">
+                    Dashboard
+                </a>
+
+                <a href="profile.html" class="nav-item">
+                    Profile
+                </a>
+
+                <a href="education.html" class="nav-item">
+                    Education
+                </a>
+
+                <a href="experience.html" class="nav-item">
+                    Experience
+                </a>
+
+                <a href="skills.html" class="nav-item">
+                    Skills
+                </a>
+
+                <a href="training.html" class="nav-item">
+                    Training
+                </a>
+
+                <a href="projects.html" class="nav-item">
+                    Projects
+                </a>
+
+                <a href="certificates.html" class="nav-item">
+                    Certificates
+                </a>
+
+                <a href="gallery.html" class="nav-item active">
+                    Gallery
+                </a>
+
+                <a href="poetry.html" class="nav-item">
+                    Poetry
+                </a>
+
+                <a href="messages.html" class="nav-item">
+                    Messages
+                </a>
+
+                <a href="achievements.html" class="nav-item">
+                    Achievements
+                </a>
+
+                <a href="community-activities.html" class="nav-item">
+                    Community Activities
+                </a>
+
+                <a href="social-links.html" class="nav-item">
+                    Social Links
+                </a>
+
+                <a href="settings.html" class="nav-item">
+                    Settings
+                </a>
+
+                <a href="activity-logs.html" class="nav-item">
+                    Activity Logs
+                </a>
+
+            </nav>
+
+        </aside>
+
+        <main class="admin-main">
+
+            <header class="admin-topbar">
+                <div>
+                    <h2>Gallery Management</h2>
+                    <p>Manage your professional photos and memories.</p>
+                </div>
+
+                <a href="dashboard.html" class="back-link">
+                    Back to Dashboard
+                </a>
+            </header>
+
+            <section class="records-page">
+
+                <div class="records-heading">
+                    <div>
+                        <h1 id="pageHeading">Gallery Management</h1>
+                        <p>Upload, organize, publish and manage gallery images.</p>
+                    </div>
+
+                    <span id="galleryCount">0 images</span>
+                </div>
+
+                <!-- GALLERY FORM -->
+
+                <section class="record-editor" id="recordEditor">
+
+                    <div class="record-editor-heading">
+                        <h2 id="formTitle">Add Gallery Image</h2>
+                    </div>
+
+                    <form id="galleryForm">
+
+                        <div class="record-fields">
+
+                            <div class="record-field">
+                                <label for="title">Image Title *</label>
+                                <input
+                                    type="text"
+                                    id="title"
+                                    name="title"
+                                    maxlength="200"
+                                    required
+                                >
+                            </div>
+
+                            <div class="record-field">
+                                <label for="category">Category *</label>
+
+                                <select id="category" name="category" required>
+                                    <option value="personal">Personal</option>
+                                    <option value="profile">Profile</option>
+                                    <option value="projects">Projects</option>
+                                    <option value="workplace">Workplace</option>
+                                    <option value="education">Education</option>
+                                    <option value="certificates">Certificates</option>
+                                    <option value="achievements">Achievements</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="record-field full-width">
+                                <label for="description">Description</label>
+                                <textarea
+                                    id="description"
+                                    name="description"
+                                    rows="3"
+                                ></textarea>
+                            </div>
+
+                            <div class="record-field">
+                                <label for="alt_text">Alternative Text</label>
+                                <input
+                                    type="text"
+                                    id="alt_text"
+                                    name="alt_text"
+                                    maxlength="500"
+                                    placeholder="Describe the image"
+                                >
+                            </div>
+
+                            <div class="record-field">
+                                <label for="display_order">Display Order</label>
+                                <input
+                                    type="number"
+                                    id="display_order"
+                                    name="display_order"
+                                    min="0"
+                                    step="1"
+                                    value="0"
+                                >
+                            </div>
+
+                            <div class="record-field full-width">
+
+                                <label for="galleryImage">
+                                    Select Image *
+                                </label>
+
+                                <input
+                                    type="file"
+                                    id="galleryImage"
+                                    name="image"
+                                    accept="image/jpeg,image/png,image/webp"
+                                >
+
+                                <small>
+                                    JPG, PNG or WEBP. Maximum size: 5 MB.
+                                    When editing, leave empty to keep the existing image.
+                                </small>
+
+                                <img
+                                    id="galleryPreview"
+                                    class="gallery-preview"
+                                    alt="Gallery image preview"
+                                >
+
+                            </div>
+
+                            <div class="record-field checkbox-field">
+
+                                <label>
+                                    <input
+                                        type="checkbox"
+                                        id="is_published"
+                                        name="is_published"
+                                        checked
+                                    >
+                                    Publish this image on the public website
+                                </label>
+
+                            </div>
+
+                        </div>
+
+                        <div id="formMessage" class="record-message"></div>
+
+                        <div class="record-form-actions">
+
+                            <button
+                                type="submit"
+                                id="saveGallery"
+                                class="record-btn edit"
+                            >
+                                Save Image
+                            </button>
+
+                            <button
+                                type="button"
+                                id="cancelGalleryEdit"
+                                class="record-btn"
+                                hidden
+                            >
+                                Cancel Editing
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+                <!-- SEARCH AND FILTER -->
+
+                <section class="records-list-section">
+
+                    <div class="gallery-filter">
+
+                        <input
+                            type="search"
+                            id="gallerySearch"
+                            placeholder="Search gallery..."
+                        >
+
+                        <select id="visibilityFilter">
+                            <option value="">All Images</option>
+                            <option value="published">Published</option>
+                            <option value="private">Private</option>
+                        </select>
+
+                        <select id="categoryFilter">
+                            <option value="">All Categories</option>
+                            <option value="profile">Profile</option>
+                            <option value="projects">Projects</option>
+                            <option value="workplace">Workplace</option>
+                            <option value="education">Education</option>
+                            <option value="certificates">Certificates</option>
+                            <option value="achievements">Achievements</option>
+                            <option value="personal">Personal</option>
+                            <option value="other">Other</option>
+                        </select>
+
+                    </div>
+
+                    <div id="galleryList" class="records-list">
+
+                        <p class="records-loading">
+                            Loading gallery...
+                        </p>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="../js/gallery-management.js"></script>
+
+</body>
+</html>

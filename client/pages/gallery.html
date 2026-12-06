@@ -1,0 +1,508 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description"
+    content="Photo gallery of Workenh Tadesse Byable, showcasing professional experiences, engineering interests, education and creativity.">
+
+  <meta name="theme-color" content="#0b1220">
+
+  <title>Gallery | Workenh Tadesse Byable</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Website Stylesheets -->
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/pages.css">
+
+  <!-- Gallery Styles -->
+  <style>
+
+    /* =====================================
+       GALLERY SECTION
+    ===================================== */
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .gallery-item {
+      position: relative;
+      min-height: 280px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--navy-light);
+      isolation: isolate;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      min-height: 280px;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+      transition: transform .6s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.07);
+    }
+
+    /* IMAGE CAPTION */
+
+    .gallery-caption {
+      position: absolute;
+      inset: auto 0 0;
+      padding: 45px 20px 20px;
+      background: linear-gradient(
+        transparent,
+        rgba(5, 13, 29, .95)
+      );
+      color: white;
+      font-size: 14px;
+      z-index: 2;
+    }
+
+    .gallery-caption span {
+      display: block;
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      margin-bottom: 7px;
+    }
+
+    /* PERSONAL COLLECTION */
+
+    .gallery-story {
+      max-width: 850px;
+      margin: auto;
+    }
+
+    /* TABLET */
+
+    @media (max-width: 750px) {
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .gallery-item,
+      .gallery-item img {
+        min-height: 250px;
+      }
+
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 480px) {
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .gallery-item,
+      .gallery-item img {
+        min-height: 300px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- =====================================
+       HEADER / NAVIGATION
+  ====================================== -->
+
+  <header class="site-header" id="siteHeader">
+
+    <nav class="navbar container">
+
+      <a href="../index.html" class="brand">
+
+        <span class="brand-mark">W.</span>
+
+        <span class="brand-name">
+          WORKENH<span> TADESSE</span>
+        </span>
+
+      </a>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Open navigation"
+        aria-expanded="false">
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+      </button>
+
+      <div class="nav-menu" id="navMenu">
+
+        <a href="../index.html" class="nav-link">
+          Home
+        </a>
+
+        <a href="about.html" class="nav-link">
+          About
+        </a>
+
+        <a href="education.html" class="nav-link">
+          Education
+        </a>
+
+        <a href="experience.html" class="nav-link">
+          Experience
+        </a>
+
+        <a href="projects.html" class="nav-link">
+          Projects
+        </a>
+
+        <a href="creativity.html" class="nav-link">
+          Creativity
+        </a>
+
+        <a href="gallery.html" class="nav-link active">
+          Gallery
+        </a>
+
+        <a href="contact.html" class="nav-cta">
+          Let's Connect ↗
+        </a>
+
+      </div>
+
+    </nav>
+
+  </header>
+
+
+  <!-- =====================================
+       MAIN CONTENT
+  ====================================== -->
+
+  <main>
+
+    <!-- GALLERY HERO -->
+
+    <section
+      class="page-hero"
+      style="background-image:url('https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=1800&q=85&auto=format&fit=crop')">
+
+      <div class="container page-hero-content reveal">
+
+        <div class="breadcrumb">
+          <a href="../index.html">HOME</a> / GALLERY
+        </div>
+
+        <span class="section-label">
+          MOMENTS & MEMORIES
+        </span>
+
+        <h1>
+          Experiences captured.<br>
+          <span class="gold-text">
+            Stories remembered.
+          </span>
+        </h1>
+
+        <p>
+          A visual space for professional milestones,
+          engineering interests, learning experiences
+          and memorable moments.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- =====================================
+         PERSONAL PHOTO COLLECTION
+    ====================================== -->
+
+    <section class="content-section">
+
+      <div class="container">
+
+        <div class="page-section-heading reveal">
+
+          <span class="section-label">
+            01 / PHOTO COLLECTION
+          </span>
+
+          <h2>
+            A visual journey
+            <span class="gold-text">
+              through my world.
+            </span>
+          </h2>
+
+          <p>
+            Personal photographs capturing my professional,
+            academic, creative and personal journey.
+          </p>
+
+        </div>
+
+
+        <!-- GALLERY GRID -->
+
+        <div class="gallery-grid">
+
+
+          <!-- PHOTO 01 -->
+
+          <article class="gallery-item reveal">
+
+            <img
+              src="../assets/gallery/workenh-01.jpg"
+              alt="Workenh personal photograph"
+              loading="lazy">
+
+            <div class="gallery-caption">
+
+              <span>PERSONAL</span>
+
+              Personal Moments
+
+            </div>
+
+          </article>
+
+
+          <!-- PHOTO 02 -->
+
+          <article class="gallery-item reveal">
+
+            <img
+              src="../assets/gallery/workenh-02.jpg"
+              alt="Workenh professional experience"
+              loading="lazy">
+
+            <div class="gallery-caption">
+
+              <span>PROFESSIONAL</span>
+
+              My Professional Journey
+
+            </div>
+
+          </article>
+
+
+          <!-- PHOTO 03 -->
+
+          <article class="gallery-item reveal">
+
+            <img
+              src="../assets/gallery/workenh-03.jpg"
+              alt="Workenh education and university memories"
+              loading="lazy">
+
+            <div class="gallery-caption">
+
+              <span>EDUCATION</span>
+
+              Learning & Growth
+
+            </div>
+
+          </article>
+
+
+          <!-- PHOTO 04 -->
+
+          <article class="gallery-item reveal">
+
+            <img
+              src="../assets/gallery/workenh-04.jpg"
+              alt="Workenh teamwork and collaboration"
+              loading="lazy">
+
+            <div class="gallery-caption">
+
+              <span>moom</span>
+
+              this house is my richest house in the world
+
+            </div>
+
+          </article>
+
+
+          <!-- PHOTO 05 -->
+
+          <article class="gallery-item reveal">
+
+            <img
+              src="../assets/gallery/workenh-05.jpg"
+              alt="Workenh creative activities"
+              loading="lazy">
+
+            <div class="gallery-caption">
+
+              <span>fam</span>
+
+             4 twins
+
+            </div>
+
+          </article>
+
+
+          <!-- PHOTO 06 -->
+
+          <article class="gallery-item reveal">
+
+            <img
+              src="../assets/gallery/workenh-06.jpg"
+              alt="Workenh engineering and technology interests"
+              loading="lazy">
+
+            <div class="gallery-caption">
+
+              <span>Interesting Day</span>
+
+             with my brooo
+
+            </div>
+
+          </article>
+
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =====================================
+         PERSONAL COLLECTION STORY
+    ====================================== -->
+
+    <section class="content-section dark-section">
+
+      <div class="container">
+
+        <div class="content-copy gallery-story reveal">
+
+          <span class="section-label">
+            02 / PERSONAL COLLECTION
+          </span>
+
+          <h2>
+            Every picture has
+            <span class="gold-text">
+              a story.
+            </span>
+          </h2>
+
+          <p>
+            This gallery represents my journey through education,
+            professional experiences, engineering, creativity
+            and personal development.
+          </p>
+
+          <p>
+            Each photograph captures a moment, an experience
+            or an opportunity that contributes to my personal
+            and professional growth.
+          </p>
+
+          <p>
+            New photographs and memorable experiences
+            will continue to become part of this collection.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =====================================
+         CALL TO ACTION
+    ====================================== -->
+
+    <section class="page-cta">
+
+      <div class="container page-cta-inner">
+
+        <h2>
+          Let's connect and create new opportunities.
+        </h2>
+
+        <a href="contact.html" class="btn btn-primary">
+          Contact Me ↗
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- =====================================
+       FOOTER
+  ====================================== -->
+
+  <footer class="site-footer">
+
+    <div class="container footer-bottom">
+
+      <p>
+        © <span id="currentYear"></span>
+        Workenh Tadesse Byable.
+      </p>
+
+      <p>
+        DESIGNED WITH PURPOSE
+        <span class="gold-text">✦</span>
+      </p>
+
+    </div>
+
+  </footer>
+
+
+  <!-- =====================================
+       JAVASCRIPT
+  ====================================== -->
+
+  <script src="../js/api.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/main.js"></script>
+
+</body>
+
+</html>

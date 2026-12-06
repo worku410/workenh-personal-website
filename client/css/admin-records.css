@@ -1,0 +1,829 @@
+
+/* =====================================================
+   WORKENH PERSONAL WEBSITE
+   PREMIUM ADMIN RECORD MANAGEMENT
+   Dark Navy + Champagne Gold
+===================================================== */
+
+/* =====================================================
+   MAIN PAGE
+===================================================== */
+
+.records-page {
+    width: 100%;
+    max-width: 1500px;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 10px 0 40px;
+    box-sizing: border-box;
+}
+
+/* =====================================================
+   PAGE HEADING
+===================================================== */
+
+.records-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.records-heading h2 {
+    color: #f3e5c5;
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    font-weight: 700;
+    margin: 0 0 8px;
+}
+
+.records-heading p {
+    color: #aeb7c8;
+    font-size: 0.95rem;
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+
+.btn-primary,
+.btn-secondary,
+.btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 11px 18px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.btn-primary {
+    color: #172033;
+    background: linear-gradient(135deg, #ead7ad, #c5a365);
+    border-color: #d8bd87;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #f4e4c0, #d7b978);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(197, 163, 101, 0.16);
+}
+
+.btn-secondary {
+    color: #e5eaf2;
+    background: #26354c;
+    border-color: #3b4b63;
+}
+
+.btn-secondary:hover {
+    background: #344660;
+    border-color: #c5a365;
+}
+
+.btn-danger {
+    color: #ffb8b8;
+    background: rgba(170, 54, 54, 0.14);
+    border-color: rgba(220, 90, 90, 0.3);
+}
+
+.btn-danger:hover {
+    background: rgba(170, 54, 54, 0.27);
+    border-color: #d96a6a;
+}
+
+.btn-primary:disabled,
+.btn-secondary:disabled,
+.btn-danger:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* =====================================================
+   STATISTICS
+===================================================== */
+
+.records-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 26px;
+}
+
+.record-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 22px;
+    min-width: 0;
+    background: linear-gradient(145deg, #142239, #101b2e);
+    border: 1px solid rgba(218, 184, 120, 0.18);
+    border-radius: 14px;
+    transition: 0.25s ease;
+}
+
+.record-stat:hover {
+    border-color: rgba(218, 184, 120, 0.48);
+    transform: translateY(-3px);
+}
+
+.record-stat span {
+    color: #aebbd0;
+    font-size: 0.88rem;
+    font-weight: 500;
+}
+
+.record-stat strong {
+    color: #e8ce9b;
+    font-size: 1.9rem;
+    font-weight: 800;
+}
+
+/* =====================================================
+   FORM CARD
+===================================================== */
+
+.record-form-card,
+.records-list-card {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 26px;
+    margin-bottom: 26px;
+    background: #111c30;
+    border: 1px solid rgba(220, 190, 130, 0.17);
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.record-form-header {
+    margin-bottom: 24px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(220, 190, 130, 0.15);
+}
+
+.record-form-header h2,
+.records-list-header h2 {
+    color: #f0dfbd;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: 0 0 8px;
+}
+
+.record-form-header p {
+    color: #9eabc0;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* =====================================================
+   FORM GRID
+===================================================== */
+
+.record-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    color: #dce2ed;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+/* =====================================================
+   FORM INPUTS
+===================================================== */
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 13px 14px;
+    color: #f3f5f9;
+    background: #0b1425;
+    border: 1px solid #344258;
+    border-radius: 9px;
+    outline: none;
+    font-family: inherit;
+    font-size: 0.91rem;
+    line-height: 1.5;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #718097;
+    opacity: 1;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #d7b978;
+    box-shadow: 0 0 0 3px rgba(215, 185, 120, 0.12);
+}
+
+.form-group select {
+    cursor: pointer;
+}
+
+.form-group select option {
+    color: #f3f5f9;
+    background: #111c30;
+}
+
+.form-group textarea {
+    min-height: 150px;
+    resize: vertical;
+    white-space: pre-wrap;
+}
+
+#content {
+    min-height: 240px;
+    line-height: 1.8;
+}
+
+#translation {
+    min-height: 180px;
+    line-height: 1.8;
+}
+
+.form-group input[type="number"] {
+    appearance: textfield;
+}
+
+/* =====================================================
+   FORM MESSAGES
+===================================================== */
+
+.form-message {
+    min-height: 20px;
+    margin: 16px 0 0;
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
+
+.form-message:empty {
+    display: none;
+}
+
+.form-message.success {
+    color: #7ed9a2;
+}
+
+.form-message.error {
+    color: #ff9292;
+}
+
+/* =====================================================
+   FORM ACTIONS
+===================================================== */
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(220, 190, 130, 0.13);
+}
+
+/* =====================================================
+   RECORD LIST HEADER
+===================================================== */
+
+.records-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.records-list-header h2 {
+    margin: 0;
+}
+
+.records-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    min-width: 0;
+}
+
+.records-filters input,
+.records-filters select {
+    min-width: 160px;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 11px 13px;
+    color: #edf1f7;
+    background: #0b1425;
+    border: 1px solid #344258;
+    border-radius: 9px;
+    outline: none;
+    font-family: inherit;
+    font-size: 0.86rem;
+}
+
+.records-filters input {
+    width: 230px;
+}
+
+.records-filters input:focus,
+.records-filters select:focus {
+    border-color: #d7b978;
+    box-shadow: 0 0 0 3px rgba(215, 185, 120, 0.1);
+}
+
+.records-filters select option {
+    background: #111c30;
+}
+
+/* =====================================================
+   POEM RECORDS
+===================================================== */
+
+.records-list {
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+}
+
+.record-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    min-width: 0;
+    padding: 20px;
+    background: #0c1729;
+    border: 1px solid #2a3a51;
+    border-radius: 12px;
+    transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.record-item:hover {
+    border-color: rgba(218, 184, 120, 0.5);
+    transform: translateY(-2px);
+}
+
+.record-item-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.record-item-content h3 {
+    color: #f2dfb8;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 0 0 9px;
+    overflow-wrap: anywhere;
+}
+
+.record-item-content p {
+    color: #aab6c9;
+    font-size: 0.87rem;
+    line-height: 1.7;
+    margin: 0 0 9px;
+    overflow-wrap: anywhere;
+}
+
+.record-item-content .poem-preview {
+    color: #c4ccda;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.record-item-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 9px;
+    flex-shrink: 0;
+}
+
+.record-status {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    padding: 6px 11px;
+    border-radius: 30px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.record-status.published {
+    color: #9ce2b6;
+    background: rgba(63, 160, 100, 0.15);
+    border: 1px solid rgba(63, 160, 100, 0.2);
+}
+
+.record-status.draft {
+    color: #e6bd82;
+    background: rgba(190, 140, 60, 0.15);
+    border: 1px solid rgba(190, 140, 60, 0.2);
+}
+
+/* =====================================================
+   EMPTY AND ERROR STATES
+===================================================== */
+
+.empty-state {
+    padding: 45px 20px;
+    text-align: center;
+    background: #0c1729;
+    border: 1px dashed #35445b;
+    border-radius: 12px;
+}
+
+.empty-state h3 {
+    color: #f0dfbd;
+    margin: 0 0 10px;
+}
+
+.empty-state p {
+    color: #9eabc0;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.error-message {
+    color: #ff9292;
+    padding: 15px;
+    background: rgba(170, 54, 54, 0.1);
+    border: 1px solid rgba(220, 90, 90, 0.25);
+    border-radius: 9px;
+}
+
+/* =====================================================
+   PAGINATION
+===================================================== */
+
+.records-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.records-pagination span {
+    color: #c5cede;
+    font-size: 0.88rem;
+}
+
+/* =====================================================
+   RESPONSIVE DESIGN
+===================================================== */
+
+@media (max-width: 1000px) {
+    .record-item {
+        flex-direction: column;
+    }
+
+    .record-item-actions {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 768px) {
+    .records-page {
+        padding-top: 5px;
+    }
+
+    .record-form-card,
+    .records-list-card {
+        padding: 20px;
+    }
+
+    .records-heading {
+        align-items: flex-start;
+    }
+
+    .records-stats {
+        gap: 12px;
+    }
+
+    .record-stat {
+        padding: 17px;
+    }
+
+    .record-stat strong {
+        font-size: 1.6rem;
+    }
+
+    .records-list-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .records-filters {
+        width: 100%;
+    }
+
+    .records-filters input,
+    .records-filters select {
+        flex: 1;
+        width: 100%;
+    }
+}
+
+@media (max-width: 520px) {
+    .records-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .record-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full-width {
+        grid-column: auto;
+    }
+
+    .record-form-card,
+    .records-list-card {
+        padding: 16px;
+    }
+
+    .records-heading {
+        flex-direction: column;
+    }
+
+    .records-heading .btn-primary {
+        width: 100%;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .form-actions button {
+        width: 100%;
+    }
+
+    .record-item {
+        padding: 15px;
+    }
+
+    .record-item-actions {
+        width: 100%;
+    }
+
+    .record-item-actions button {
+        flex: 1;
+    }
+
+    .records-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .records-filters input,
+    .records-filters select {
+        width: 100%;
+    }
+}
+
+/* =====================================================
+   FIXED RECORD MANAGEMENT PAGE LAYOUT
+   Works with admin-sidebar + admin-main
+===================================================== */
+
+.admin-layout {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+}
+
+.admin-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 260px;
+    min-width: 260px;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+.admin-main.records-page {
+    width: calc(100% - 260px);
+    max-width: none;
+    min-width: 0;
+    margin-left: 260px;
+    margin-right: 0;
+    padding: 30px;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+/* Page heading */
+.records-heading {
+    width: 100%;
+    margin-bottom: 25px;
+}
+
+.records-heading h1 {
+    color: #f3e5c5;
+    font-size: clamp(24px, 3vw, 32px);
+    margin-bottom: 10px;
+}
+
+.records-heading p {
+    color: #aeb7c8;
+    line-height: 1.7;
+}
+
+/* Two-column record management layout */
+.records-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+    width: 100%;
+    min-width: 0;
+}
+
+.records-panel {
+    min-width: 0;
+    padding: 24px;
+    background: #111c30;
+    border: 1px solid rgba(220, 190, 130, 0.17);
+    border-radius: 14px;
+    box-sizing: border-box;
+}
+
+.records-panel h2 {
+    color: #f0dfbd;
+    font-size: 19px;
+    margin-bottom: 22px;
+}
+
+/* Dynamic form fields */
+.record-form-grid,
+.record-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    width: 100%;
+}
+
+.record-form-grid .form-group,
+.record-form-grid .record-field {
+    min-width: 0;
+}
+
+.records-panel input,
+.records-panel select,
+.records-panel textarea {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    color: #f3f5f9;
+    background: #0b1425;
+    border: 1px solid #344258;
+    border-radius: 8px;
+    font: inherit;
+    box-sizing: border-box;
+}
+
+.records-panel textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.records-panel label {
+    display: block;
+    margin-bottom: 8px;
+    color: #dce2ed;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.record-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.record-primary-btn,
+.record-secondary-btn {
+    padding: 12px 19px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.record-primary-btn {
+    color: #172033;
+    background: linear-gradient(135deg, #ead7ad, #c5a365);
+    border: 1px solid #d8bd87;
+}
+
+.record-secondary-btn {
+    color: #e5eaf2;
+    background: #26354c;
+    border: 1px solid #3b4b63;
+}
+
+.record-message {
+    margin-top: 15px;
+    color: #aeb7c8;
+}
+
+/* Search toolbar */
+.records-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.records-toolbar .records-search {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+}
+
+.record-count {
+    color: #d7b77c;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.records-loading {
+    color: #aeb7c8;
+    padding: 20px 0;
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+    .records-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .admin-main.records-page {
+        width: 100%;
+        margin-left: 0;
+        padding: 20px 15px;
+    }
+
+    .records-panel {
+        padding: 18px;
+    }
+
+    .record-form-grid,
+    .record-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .record-form-actions {
+        flex-direction: column;
+    }
+
+    .record-form-actions button {
+        width: 100%;
+    }
+}
